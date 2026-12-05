@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساحة أمان | إنتِ مش لوحدك</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --pink:#e99bb9;
+  --pink-dark:#c86d96;
+  --purple:#9b8acb;
+  --purple-dark:#7564aa;
+  --cream:#fffaf5;
+  --text:#51445a;
+  --muted:#887b8e;
+  --white:#fff;
+  --shadow:0 12px 35px rgba(133,100,145,.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#fce4ed 0,transparent 28%),
+    radial-gradient(circle at 90% 35%,#ece5ff 0,transparent 30%),
+    var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button,textarea{font-family:inherit}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(255,250,245,.88);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #f2e7f0;
+  padding:12px 5%;
+}
+
+.nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  color:var(--pink-dark);
+  font-size:20px;
+  font-weight:800;
+}
+
+nav{
+  display:flex;
+  gap:17px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+}
+
+nav a:hover{color:var(--pink-dark)}
+
+.container{
+  width:min(1050px,90%);
+  margin:auto;
+}
+
+.hero{
+  padding:75px 15px 55px;
+  text-align:center;
+  position:relative;
+}
+
+.hero-icon{
+  width:95px;
+  height:95px;
+  margin:0 auto 22px;
+  border-radius:32px;
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  background:linear-gradient(135deg,#f8d7e5,#e7ddff);
+  box-shadow:var(--shadow);
+  transform:rotate(-5deg);
+}
+
+.hero h1{
+  font-size:clamp(30px,6vw,48px);
+  color:var(--purple-dark);
+  margin-bottom:12px;
+}
+
+.hero h1 span{color:var(--pink-dark)}
+
+.hero p{
+  max-width:600px;
+  margin:auto;
+  color:var(--muted);
+  line-height:2.1;
+  font-size:15px;
+}
+
+.hero .small{
+  margin-top:20px;
+  color:var(--pink-dark);
+  font-weight:700;
+}
+
+.section{
+  margin:30px auto;
+  padding:30px;
+  border:1px solid rgba(232,210,230,.8);
+  border-radius:28px;
+  background:rgba(255,255,255,.76);
+  box-shadow:var(--shadow);
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:24px;
+}
+
+.section-title h2{
+  font-size:24px;
+  color:var(--purple-dark);
+  margin-bottom:7px;
+}
+
+.section-title p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.moods{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.mood{
+  border:1px solid #f0e4f0;
+  border-radius:18px;
+  background:#fffafd;
+  padding:17px 10px;
+  cursor:pointer;
+  color:var(--text);
+  transition:.25s;
+  font-size:14px;
+  font-weight:700;
+}
+
+.mood span{
+  display:block;
+  font-size:29px;
+  margin-bottom:7px;
+}
+
+.mood:hover,.mood.active{
+  background:linear-gradient(135deg,#fce4ed,#eee7ff);
+  border-color:#e6b8d1;
+  transform:translateY(-3px);
+}
+
+.message-box{
+  margin-top:22px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#fff0f5,#f2edff);
+  display:none;
+  animation:fade .4s ease;
+}
+
+.message-box.show{display:block}
+
+.message-box p{
+  line-height:2.1;
+  font-size:17px;
+  font-weight:600;
+}
+
+.message-box button{margin-top:16px}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.btn{
+  border:0;
+  border-radius:30px;
+  padding:11px 23px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,var(--pink-dark),var(--purple));
+  font-weight:700;
+  transition:.2s;
+  box-shadow:0 6px 16px rgba(174,117,160,.18);
+}
+
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+
+.btn.secondary{
+  background:#f4edf7;
+  color:var(--purple-dark);
+  box-shadow:none;
+}
+
+.breathing-area{
+  text-align:center;
+  padding:10px;
+}
+
+.breath-circle{
+  width:180px;
+  height:180px;
+  margin:20px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#f5c8dc,#d9cefa);
+  box-shadow:0 0 0 15px #f9eff6,0 0 0 28px #fcf6fa;
+  transition:transform 4s ease-in-out;
+}
+
+.breath-circle.active{transform:scale(1.22)}
+
+.breath-circle span{
+  font-size:19px;
+  font-weight:800;
+  color:#66547d;
+}
+
+#breathText{
+  color:var(--purple-dark);
+  font-weight:700;
+  min-height:30px;
+}
+
+.diary textarea{
+  width:100%;
+  min-height:135px;
+  resize:vertical;
+  border:1px solid #eaddeb;
+  background:#fffafd;
+  border-radius:17px;
+  padding:15px;
+  outline:none;
+  color:var(--text);
+  font-size:14px;
+  line-height:2;
+}
+
+.diary textarea:focus{border-color:var(--pink)}
+
+.diary-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.entries{
+  margin-top:20px;
+  display:grid;
+  gap:10px;
+}
+
+.entry{
+  background:#fff8fc;
+  border:1px solid #f1e3ee;
+  padding:15px;
+  border-radius:15px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.entry small{
+  display:block;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.quote-card{
+  text-align:center;
+  padding:30px 20px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fce7ef,#eee9ff);
+}
+
+.quote-card p{
+  font-size:18px;
+  line-height:2;
+  font-weight:700;
+  color:#66547d;
+  min-height:55px;
+}
+
+.quote-card button{margin-top:18px}
+
+.timer{
+  text-align:center;
+}
+
+.timer-number{
+  font-size:54px;
+  font-weight:800;
+  color:var(--pink-dark);
+  direction:ltr;
+  margin:12px 0;
+}
+
+.timer-buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.sos{
+  text-align:center;
+  background:linear-gradient(135deg,#fff0f4,#f0ebff);
+  border:1px solid #edd9eb;
+}
+
+.sos .heart{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.sos-message{
+  display:none;
+  margin-top:20px;
+  line-height:2.2;
+  font-weight:700;
+  color:var(--purple-dark);
+  font-size:17px;
+  animation:fade .4s;
+}
+
+.sos-message.show{display:block}
+
+footer{
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer span{color:var(--pink-dark)}
+
+@media(max-width:650px){
+  header{padding:10px 4%}
+  .nav{flex-direction:column;gap:8px}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:12px}
+  .hero{padding:48px 10px 35px}
+  .section{padding:21px 15px;border-radius:22px}
+  .moods{grid-template-columns:repeat(2,1fr)}
+  .mood{padding:14px 7px}
+  .timer-number{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">♡ مساحة أمان</div>
+    <nav>
+      <a href="#moods">مشاعرك</a>
+      <a href="#breathing">تنفس</a>
+      <a href="#diary">فضفضة</a>
+      <a href="#motivation">رسالة ليكي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-icon">🦋</div>
+    <h1>إنتِ <span>مش لوحدك</span></h1>
+    <p>
+      خدي نفس عميق، واهدَي شوية.
+      هنا مفيش ضغط ولا أحكام ولا مطلوب منك تكوني قوية طول الوقت.
+      دي مساحتك اللي تقدري فيها تعبّري عن كل اللي جواكي.
+    </p>
+    <div class="small">♡ إنتِ تستاهلي الراحة والحنية ♡</div>
+  </section>
+
+  <section class="section" id="moods">
+    <div class="section-title">
+      <h2>عاملة إيه دلوقتي؟ 🌷</h2>
+      <p>اختاري إحساسك، وهتلاقي رسالة صغيرة ليكي</p>
+    </div>
+
+    <div class="moods">
+      <button class="mood" data-mood="sad"><span>🥺</span>زعلانة</button>
+      <button class="mood" data-mood="stress"><span>😣</span>متوترة</button>
+      <button class="mood" data-mood="angry"><span>😤</span>متضايقة</button>
+      <button class="mood" data-mood="tired"><span>😴</span>تعبانة</button>
+      <button class="mood" data-mood="lost"><span>🤍</span>تايهة</button>
+      <button class="mood" data-mood="happy"><span>🥰</span>مبسوطة</button>
+    </div>
+
+    <div class="message-box" id="moodMessage">
+      <p id="moodText"></p>
+      <button class="btn" onclick="showMoodAgain()">رسالة تانية 💗</button>
+    </div>
+  </section>
+
+  <section class="section" id="breathing">
+    <div class="section-title">
+      <h2>تعالي ناخد نفس سوا 🌸</h2>
+      <p>سيبي أي حاجة شاغلة بالك للحظات وركزي مع نفسك</p>
+    </div>
+
+    <div class="breathing-area">
+      <div class="breath-circle" id="breathCircle">
+        <span id="breathWord">تنفسي</span>
+      </div>
+      <p id="breathText">اضغطي على الزرار وابدئي بهدوء</p>
+      <br>
+      <button class="btn" id="breathButton" onclick="toggleBreathing()">ابدئي التمرين</button>
+    </div>
+  </section>
+
+  <section class="section diary" id="diary">
+    <div class="section-title">
+      <h2>احكي اللي جواكي 📝</h2>
+      <p>اكتبي أي حاجة حاسة بيها، من غير ترتيب ومن غير خوف</p>
+    </div>
+
+    <textarea id="diaryInput" placeholder="أنا حاسة إن..."></textarea>
+    <div class="diary-actions">
+      <button class="btn" onclick="saveDiary()">احفظي كلامك 🤍</button>
+      <button class="btn secondary" onclick="clearDiaryInput()">مسح الكتابة</button>
+    </div>
+    <div class="entries" id="diaryEntries"></div>
+  </section>
+
+  <section class="section" id="motivation">
+    <div class="section-title">
+      <h2>رسالة مخصوص ليكي 💌</h2>
+      <p>يمكن تكوني محتاجة تسمعي الكلام ده النهارده</p>
+    </div>
+
+    <div class="quote-card">
+      <p id="motivationText">إنتِ أقوى مما تتخيلي، وخطوة صغيرة كل يوم كفاية.</p>
+      <button class="btn" onclick="newMotivation()">عايزة رسالة تانية ✨</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>كلمتين من قلبي ليكي 💗</h2>
+      <p>رسالة حب واهتمام، عشان تفتكري إن فيه حد بيحبك</p>
+    </div>
+
+    <div class="quote-card">
+      <p id="loveText">وجودك في حياتي حاجة جميلة، وابتسامتك عندي بالدنيا كلها.</p>
+      <button class="btn" onclick="newLove()">قوليلي حاجة حلوة 🥹</button>
+    </div>
+  </section>
+
+  <section class="section timer">
+    <div class="section-title">
+      <h2>خمس دقايق راحة ☁️</h2>
+      <p>استراحة صغيرة من كل حاجة، الوقت ده ليكي إنتِ</p>
+    </div>
+
+    <div class="timer-number" id="timerDisplay">05:00</div>
+    <div class="timer-buttons">
+      <button class="btn" onclick="startTimer()">ابدئي الراحة</button>
+      <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+      <button class="btn secondary" onclick="resetTimer()">إعادة</button>
+    </div>
+    <p id="timerStatus" style="margin-top:15px;color:var(--muted)">خدي وقتك، مفيش أي استعجال 🤍</p>
+  </section>
+
+  <section class="section sos">
+    <div class="heart">❤️</div>
+    <div class="section-title">
+      <h2>لو حاسة إن الدنيا تقيلة عليكي</h2>
+      <p>اضغطي هنا واقري الرسالة دي براحة</p>
+    </div>
+    <button class="btn" onclick="showSOS()">أنا محتاجة كلمة حلوة 🥺</button>
+    <div class="sos-message" id="sosMessage">
+      يا حبيبتي، أنا عارف إن فيه أوقات بتبقى صعبة وإن الكلام ساعات مش بيقدر يوصف اللي جواكي، بس عايزك تعرفي إنك غالية أوي، وإن مشاعرك مهمة، ومش لازم تخبي تعبك أو تظهري إنك قوية طول الوقت. خدي وقتك وارتاحي، ومهما حصل متنسيش إنك تستاهلي كل الحب والراحة في الدنيا. أنا فخور بيكي وبكل مرة حاولتي فيها رغم تعبك. كلميني يا حبيبتي، أنا هبقى دايمًا جنبك ❤️
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  اتعاملي مع نفسك بحنية، زي ما بتتعاملي مع الناس اللي بتحبيهم
+  <br><span>صُممت بكل حب ليكي ♡</span>
+</footer>
+
+<script>
+/* خلط الرسائل بدون تكرار */
+function shuffle(array){
+  const copy=[...array];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+const moodMessages={
+
+sad:[
+"عارفة إن قلبك تقيل دلوقتي، بس صدقيني الإحساس ده مش هيفضل للأبد.",
+"مش لازم تكوني مبسوطة كل يوم، من حقك تزعلي وتاخدي وقتك.",
+"حتى لو مش قادرة تشرحي اللي جواكي، مشاعرك مهمة ومفهومة.",
+"خدي نفس وافتكري إن الأيام الصعبة مش بتلغي الأيام الحلوة اللي جاية.",
+"إنتِ مش ضعيفة عشان عيطتي، ساعات الدموع بتكون راحة للقلب.",
+"متقسّيش على نفسك، إنتِ بتعملي اللي تقدري عليه.",
+"مش مطلوب منك تصلحي كل حاجة النهارده.",
+"يمكن النهارده مش أحسن يوم، بس ده مش معناه إن بكرة هيكون زيه.",
+"خليكي حنينة على قلبك، هو كفاية عليه اللي بيحسه.",
+"مشاعرك مش عبء، ومن حقك حد يسمعك ويفهمك.",
+"لو محتاجة تسكتي شوية، اسكتي، مش لازم تبرري تعبك.",
+"إنتِ تستاهلي أيام هادية وقلب مطمن.",
+"متنسيش إنك عديتي بأيام صعبة قبل كده وقدرتي تكملي.",
+"اللي وجعك النهارده مش لازم يفضل مسيطر على حياتك.",
+"اسمحي لنفسك ترتاح بدل ما تفضلي تلوميها.",
+"حتى في لحظات حزنك، لسه فيكي حاجات جميلة كتير.",
+"مش كل حاجة بتتأخر معناها إنها مش هتحصل.",
+"قلبك محتاج حنية مش لوم.",
+"ممكن النهارده يكون يوم للراحة وبس، وده كفاية.",
+"إنتِ مش مطالبة تبتسمي عشان ترضي أي حد.",
+"افتكري إن قيمتك مش مرتبطة برأي أي شخص.",
+"خدي وقتك في الزعل، بس متنسيش نفسك وسطه.",
+"كل إحساس مهما كان تقيل بيعدي ويتغير.",
+"إنتِ تستاهلي حد يسمعك من غير ما يقلل من وجعك.",
+"مش لازم تلاقي حل لكل حاجة دلوقتي.",
+"اعملي حاجة صغيرة بتحبيها حتى لو كوب مشروب دافي.",
+"إنتِ مش لوحدك في إحساسك، وفيه دايمًا فرصة لبداية أهدى.",
+"خلي النهارده بسيط، خطوة واحدة كفاية.",
+"متقارنيش حزنك بحد تاني، كل إنسان ليه تجربته.",
+"لو تعبتي، ارتاحي، الراحة مش استسلام.",
+"يمكن قلبك محتاج يسمع إنه عمل اللي عليه.",
+"إنتِ تستاهلي كلام طيب حتى في أسوأ أيامك.",
+"متخليش موقف واحد ينسيكي كل الحاجات الحلوة فيكي.",
+"كل يوم جديد فرصة إن حاجة تتغير للأحسن.",
+"خليكي قريبة من الناس اللي بتحسي معاهم بالأمان.",
+"مش مطلوب منك تبقي مثالية عشان تتحبي.",
+"النهارده عدى أو لسه هيعدي، وفيه بكرة جديد.",
+"افتكري إنك إنسانة وليكي طاقة وحدود.",
+"حتى لو مش شايفة النور دلوقتي، ده مش معناه إنه مش موجود.",
+"خلي قلبك ياخد هدنة من التفكير شوية.",
+"إنتِ جميلة بحقيقتك، مش بس وقت ابتسامتك.",
+"متستعجليش التعافي، كل حاجة ليها وقتها.",
+"لو محتاجة مساعدة، طلبها شجاعة مش ضعف.",
+"اعملي لنفسك معروف ومتجلديهاش بالكلام.",
+"الحزن مش نهاية الحكاية.",
+"كل مرة بتختاري تكملي فيها دي خطوة تستاهل التقدير.",
+"إنتِ أهم من إنك تهملي نفسك عشان ترضي الكل.",
+"ربنا يرزق قلبك طمأنينة تليق بيه.",
+"خلي أملك موجود حتى لو صغير.",
+"أنا بتمنى ليكي يوم أحن من اللي فات."
+],
+
+stress:[
+"خدي الأمور واحدة واحدة، مش لازم تخلصي كل حاجة في نفس اللحظة.",
+"مش كل فكرة بتيجي في بالك لازم تصدقيها.",
+"ركزي في اللي تقدري تعمليه دلوقتي وسيبي الباقي لوقته.",
+"خدي نفس ببطء، جسمك محتاج يحس بالأمان.",
+"إنتِ مش مطالبة تتحكمي في كل التفاصيل.",
+"اعملي خطوة صغيرة بدل ما تفكري في الطريق كله.",
+"التوتر مش دليل إنك مش هتقدري، هو مجرد إحساس.",
+"ادي لنفسك خمس دقايق من غير أي ضغط.",
+"مش لازم كل حاجة تتحل النهارده.",
+"رتبي أفكارك على ورقة، واحدة واحدة هتلاقي الدنيا أوضح.",
+"إنتِ قادرة تتعاملي مع الموقف بالتدريج.",
+"افتكري إنك مش مطالبة تعرفي كل الإجابات دلوقتي.",
+"ابعدي شوية عن أي حاجة بتزود توترك.",
+"اشربي مية وخدي نفس واهدي على نفسك.",
+"مش كل حاجة مستعجلة زي ما عقلك بيصورلك.",
+"اعملي اللي في إيدك وسيبي اللي خارج قدرتك.",
+"إنتِ تستاهلي الهدوء مش التفكير المستمر.",
+"خلي تركيزك على اللحظة دي بس.",
+"ممكن تأجلي حاجة لو طاقتك مش سامحة.",
+"خدي استراحة صغيرة، مش هتخسري حاجة.",
+"متكبريش كل الاحتمالات في دماغك قبل ما تحصل.",
+"إنتِ مش لوحدك في مسؤولياتك، اطلبي المساعدة.",
+"قسمي المهمة الكبيرة لحاجات صغيرة.",
+"كل مشكلة ليها طريقة للتعامل، حتى لو مش باينة دلوقتي.",
+"مش لازم تكوني جاهزة لكل حاجة طول الوقت.",
+"اسمحي لنفسك تغلطي وتتعلمي.",
+"الراحة جزء من الإنجاز مش عكسه.",
+"خدي نفس عميق وطلعيه براحة.",
+"مش مطلوب منك تكسبي كل معركة في نفس اليوم.",
+"سيبي لنفسك مساحة تفكري من غير استعجال.",
+"إنتِ بتعملي أفضل ما عندك بالظروف المتاحة.",
+"متخليش الخوف من بكرة يسرق منك النهارده.",
+"اعملي حاجة بسيطة تهدي أعصابك.",
+"لو الأفكار كتير، اكتبيها بدل ما تفضلي شايلة كل ده.",
+"مش كل تأخير معناه فشل.",
+"إنتِ أقوى من لحظة التوتر دي.",
+"خلي عندك وقت لنفسك وسط الزحمة.",
+"خدي الأمور بالتدريج، مفيش سباق.",
+"ركزي على خطوة واحدة وبعدها شوفي اللي بعدها.",
+"مش لازم ترضي كل الناس في نفس الوقت.",
+"اسمحي لنفسك تقولي لأ لما تكوني محتاجة.",
+"خلي توقعاتك من نفسك واقعية وحنينة.",
+"التوتر هيهدى لما تدي لنفسك فرصة.",
+"مش كل حاجة محتاجة رد فعل فوري.",
+"إنتِ تستاهلي يوم هادي من غير ضغط.",
+"حاولي تبعدي عن المشتتات شوية.",
+"افتكري إنك عدّيتي بمواقف صعبة قبل كده.",
+"ممكن تبدأي من جديد حتى لو اليوم اتلخبط.",
+"مش لازم كل حاجة تبقى كاملة عشان تبقى كويسة.",
+"خدي نفس، إنتِ هنا ودلوقتي، ودي بداية كويسة."
+],
+
+angry:[
+"من حقك تتضايقي، بس متخليش لحظة غضب تتعب قلبك أكتر.",
+"خدي مسافة صغيرة قبل ما تردي، وادي لنفسك فرصة تهدي.",
+"مشاعرك مهمة، ومن حقك تعبري عنها باحترام.",
+"مش لازم تسكتي عن اللي مضايقك، اختاري بس الوقت والطريقة.",
+"الغضب إحساس، مش لازم يتحول لتصرف تندمي عليه.",
+"إنتِ تستاهلي تتعاملي باحترام وتقدير.",
+"خدي نفس طويل وسيبي جسمك يفك التوتر.",
+"مش كل موقف يستاهل ياخد من سلامك الداخلي.",
+"ممكن تحطي حدود من غير ما تجرحي نفسك أو غيرك.",
+"متضغطيش على نفسك عشان تعدي حاجة وجعتك بسرعة.",
+"من حقك تقولي إن ده مش مناسب ليكي.",
+"اهدَي شوية وبعدها قرري إيه اللي محتاجة تعمليه.",
+"مش لازم تكسبي نقاش عشان تكوني صح.",
+"حافظي على كرامتك وراحتك في نفس الوقت.",
+"مش كل استفزاز محتاج رد.",
+"خلي كلامك يعبر عنك مش عن لحظة غضبك.",
+"إنتِ مش مسؤولة عن تصرفات كل الناس.",
+"لو محتاجة تبعدي شوية، ده حقك.",
+"متخليش حد يقنعك إن مشاعرك ملهاش قيمة.",
+"خدي وقتك قبل أي قرار.",
+"الغضب هيهدى، وساعتها الرؤية هتبقى أوضح.",
+"مش لازم تشرحي نفسك لحد مش عايز يفهم.",
+"احمي هدوءك من الحاجات اللي بتستنزفك.",
+"من حقك تطلبي اعتذار لما تتأذي.",
+"حاولي تعبري عن احتياجك بدل ما تفضلي شايلة الزعل.",
+"إنتِ تستاهلي علاقة فيها تفاهم واحترام.",
+"مش معنى إنك هديتي إن اللي حصل كان عادي.",
+"خلي حدودك واضحة وهادية.",
+"لو الكلام دلوقتي هيزود المشكلة، استني شوية.",
+"متخليش الغضب يخليكي تنسي قيمتك.",
+"خدي دقيقة بعيد عن الموقف.",
+"مش لازم توافقي على حاجة عشان تتجنبي الخلاف.",
+"من حقك ترفضي اللي يضايقك.",
+"اختاري راحتك بدل الاستمرار في جدال مرهق.",
+"إنتِ مش مطالبة تتحملي كل حاجة.",
+"خلي رد فعلك شبه الشخص اللي بتحبي تكونيه.",
+"ممكن تكوني حازمة وحنينة في نفس الوقت.",
+"متاخديش قرار كبير وإنتِ في قمة انفعالك.",
+"خليكي عادلة مع نفسك ومع غيرك.",
+"كل مشكلة ممكن تتناقش لما الأعصاب تهدى.",
+"إنتِ تستاهلي حد يسمع وجهة نظرك.",
+"مشاعرك مش غلط، المهم إزاي تتعاملي معاها.",
+"خدي وقتك في استعادة هدوئك.",
+"متعتذريش عن حدود صحية بتحميكي.",
+"مش لازم كل الناس تفهمك عشان تكوني واثقة في نفسك.",
+"خلي سلامك الداخلي أولوية.",
+"سيبي الموقف يهدى قبل ما ترجعي تفكري فيه.",
+"إنتِ تستاهلي أيام أقل توترًا.",
+"مش كل حاجة تستاهل طاقتك.",
+"ربنا يريح قلبك ويبعد عنك كل ضيق."
+],
+
+tired:[
+"إنتِ محتاجة راحة، مش محتاجة تلومي نفسك.",
+"مش لازم تنجزي حاجة النهارده عشان تستحقي التقدير.",
+"جسمك وقلبك ليهم حق عليكي.",
+"خدي وقتك ونامي كويس، الراحة مهمة.",
+"ممكن تأجلي اللي مش ضروري.",
+"إنتِ مش ماكينة، طبيعي تتعبي.",
+"اعملي أقل حاجة مطلوبة منك النهارده وده كفاية.",
+"متقارنيش طاقتك بطاقة أي حد تاني.",
+"خلي يومك بسيط وهادي.",
+"اشربي حاجة بتحبيها وخدي استراحة.",
+"مش معنى إنك وقفتي شوية إنك فشلتي.",
+"إنتِ تستاهلي الراحة من غير إحساس بالذنب.",
+"خدي نفس واسمحي لنفسك تفصل.",
+"كل خطوة صغيرة بتتحسب.",
+"متطلبيش من نفسك أكتر من طاقتها.",
+"خلي نومك وراحتك من أولوياتك.",
+"ممكن تقولي النهارده مش قادرة، وده مقبول.",
+"مش لازم تكملي كل حاجة مرة واحدة.",
+"إنتِ عملتي اللي تقدري عليه.",
+"خلي لنفسك وقت بعيد عن الشاشات.",
+"الراحة مش كسل، دي احتياج طبيعي.",
+"خدي حمام دافي لو ده بيريحك.",
+"متهمليش نفسك وسط اهتمامك بالناس.",
+"إنتِ تستاهلي حد يراعي تعبك.",
+"مش لازم تكوني متاحة للكل طول الوقت.",
+"سيبي بعض المهام لبكرة.",
+"حتى لو يومك كان بسيط، إنتِ كفاية.",
+"خدي استراحة من التفكير كمان.",
+"متجلديش نفسك على حاجة فاتتك.",
+"اهتمي بأكلك ومية جسمك وراحتك.",
+"الهدوء أحيانًا أحسن إنجاز.",
+"إنتِ مش مطالبة تثبتي قوتك بالتعب.",
+"خليكي فخورة بنفسك حتى لو أنجزتي حاجة واحدة.",
+"ممكن تطلبي مساعدة بدل ما تشيلي كل حاجة.",
+"خدي وقتك في استرجاع طاقتك.",
+"مش لازم كل يوم يكون مليان إنجازات.",
+"عاملي نفسك كأنك بتطمني حد بتحبيه.",
+"إنتِ تستاهلي يوم لطيف.",
+"خلي عندك مساحة للراحة من غير مقاطعة.",
+"التعب مش عيب ولا نقص.",
+"لو محتاجة تنامي، نامي واطمني.",
+"بلاش تحملي نفسك فوق طاقتها.",
+"كل حاجة ليها وقتها، ووقتك للراحة مهم.",
+"إنتِ مش متأخرة عن أي حد.",
+"خدي خطوة وارتاحي بعدها.",
+"افتكري إن صحتك وراحتك أهم من الاستعجال.",
+"مش لازم تظهري إنك بخير طول الوقت.",
+"خلي اليوم يعدي بهدوء.",
+"إنتِ تستاهلي الحنية من نفسك قبل أي حد.",
+"أتمنى ليكي راحة ترد روحك."
+],
+
+lost:[
+"مش لازم تعرفي الطريق كله، كفاية تعرفي الخطوة الجاية.",
+"الحيرة مش معناها إنك فشلتي، معناها إنك بتحاولي تفهمي.",
+"خدي وقتك قبل أي قرار مهم.",
+"مش مطلوب منك تكوني متأكدة من كل حاجة.",
+"اسألي نفسك إيه اللي يريحك فعلًا.",
+"ممكن تبدأي من جديد حتى لو مش عارفة البداية فين.",
+"كل إنسان بيعدي بفترات مش واضحة.",
+"متقارنيش رحلتك برحلة حد تاني.",
+"اختاري خطوة صغيرة تكون مناسبة ليكي.",
+"مش لازم كل الإجابات تيجي مرة واحدة.",
+"اسمعي لنفسك بعيد عن ضغط الناس.",
+"إنتِ من حقك تغيري رأيك لما تفهمي نفسك أكتر.",
+"خلي قراراتك مبنية على قيمك وراحتك.",
+"مش كل طريق متعب يبقى غلط، ومش كل طريق سهل يبقى صح.",
+"ادي لنفسك فرصة تجربي وتتعلمي.",
+"الحيرة مرحلة ومش لازم تكون نهاية.",
+"خدي ورقة واكتبي إيه اللي مهم بالنسبالك.",
+"متخليش الخوف يمنعك من التفكير بهدوء.",
+"ممكن تطلبي رأي حد بتثقي فيه.",
+"مش لازم ترضي كل الناس في اختيارك.",
+"كل يوم ممكن يوضحلك حاجة جديدة.",
+"إنتِ مش متأخرة، لكل واحد توقيته.",
+"خليكي صبورة مع نفسك.",
+"مش مطلوب منك تحسمي كل حاجة النهارده.",
+"الاختيار الصح هو اللي تقدري تعيشي معاه بسلام.",
+"متنسيش احتياجاتك وإنتِ بتفكري في غيرك.",
+"خدي مسافة من الضوضاء واسمعي صوتك الداخلي.",
+"ممكن تكون البداية مجرد سؤال صغير.",
+"مش لازم تكوني عارفة كل التفاصيل عشان تتحركي.",
+"إنتِ قادرة تتعلمي الطريق وإنتِ ماشية.",
+"خليكي مرنة مع التغييرات.",
+"كل تجربة بتعلمك حاجة عن نفسك.",
+"مش لازم تخافي من إعادة المحاولة.",
+"اللي يناسبك مش لازم يناسب غيرك.",
+"خدي وقتك في فهم مشاعرك.",
+"إنتِ تستاهلي اختيار يريح قلبك.",
+"متستعجليش نفسك بسبب كلام الناس.",
+"ممكن تأجلي القرار لحد ما تهدي.",
+"كل خطوة واعية أحسن من قرار متسرع.",
+"افتكري إيه اللي خلاكي تبدئي من الأول.",
+"إنتِ مش مطالبة تكوني مثالية في اختياراتك.",
+"لو الطريق مش واضح، ابدئي بتنظيم أفكارك.",
+"خليكي قريبة من اللي بيدعموكي.",
+"مش كل تغيير معناه خسارة.",
+"إنتِ عندك الحق تختاري اللي يناسب حياتك.",
+"خلي أملك أكبر من حيرتك.",
+"ممكن تكتشفي طريق جديد ماكنتيش متخيلاه.",
+"ثقي إنك تقدري تتعلمي من أي نتيجة.",
+"خدي الأمور يوم بيوم.",
+"ربنا ينور طريقك ويطمن قلبك."
+],
+
+happy:[
+"يا رب ضحكتك تفضل منورة وشك دايمًا.",
+"استمتعي باللحظة دي، إنتِ تستاهلي كل فرحة.",
+"خلي الفرحة دي ذكرى حلوة ترجعي لها وقت التعب.",
+"ابتسامتك جميلة، حافظي على النور اللي جواكي.",
+"يا رب أيامك الجاية تكون مليانة أخبار حلوة.",
+"افرحي من قلبك، متقلليش من أي حاجة بتسعدك.",
+"كل لحظة حلوة تستاهل إنك تعيشيها بامتنان.",
+"انبسطي من غير ما تفكري في بكرة دلوقتي.",
+"إنتِ تستاهلي الفرح مش بس بعد التعب.",
+"خلي طاقتك الحلوة تكمل يومك.",
+"يا رب قلبك يفضل مطمن ومبسوط.",
+"احتفلي بنفسك حتى على الحاجات الصغيرة.",
+"الفرحة بتليق عليكي جدًا.",
+"خلي النهارده يوم للذكريات الجميلة.",
+"ابتسمي، يمكن ابتسامتك تكون بداية يوم أحلى.",
+"مبسوطة عشانك، ويا رب دايمًا في أحسن حال.",
+"خلي اللحظة الحلوة تاخد حقها.",
+"كل حاجة جميلة بتستاهل كلمة الحمد لله.",
+"إنتِ تستاهلي كل خير وكل حب.",
+"خليكي فخورة بالحاجات اللي وصلتي لها.",
+"يا رب كل أمنية حلوة تقرب منك.",
+"النهارده فرصة تعيشي حاجة بتحبيها.",
+"متنسيش تشكري نفسك على مجهودك.",
+"فرحتك مهمة ومش حاجة بسيطة.",
+"خلي الضحكة دي تتكرر كتير.",
+"يا رب أيامك كلها تبقى خفيفة على قلبك.",
+"استمتعي بنجاحك حتى لو كان صغير.",
+"إنتِ جميلة وقت فرحك ووقت هدوئك.",
+"خليكي دايمًا فاكرة اللحظات اللي بتسعدك.",
+"يا رب قلبك يفضل مليان أمل.",
+"كل يوم فيه سبب صغير يستاهل الابتسامة.",
+"مبسوطة إنك لقيتي حاجة تفرحك.",
+"عيشي اللحظة من غير ما تستعجلي اللي بعدها.",
+"إنتِ تستاهلي مفاجآت حلوة كتير.",
+"خلي الفرح ينتشر في تفاصيل يومك.",
+"ابتسامتك هدية لنفسك قبل أي حد.",
+"يا رب تفضلي محاطة بالناس اللي بيحبوكي.",
+"خلي عندك وقت للحاجات اللي بتحبيها.",
+"اللحظات الحلوة دي دليل إن فيه دايمًا أمل.",
+"افرحي بإنجازك ومتستنيش تصفيق من حد.",
+"كل حاجة حلوة بتبدأ بخطوة.",
+"ربنا يديم عليكي النعمة والراحة.",
+"خلي قلبك مفتوح للحاجات الجميلة.",
+"إنتِ تستاهلي حياة فيها سلام وفرح.",
+"خدي صورة للذكرى لو اللحظة تستاهل.",
+"يا رب كل يوم يجيبلك سبب جديد للابتسامة.",
+"استمتعي بنفسك وبوقتك.",
+"الفرحة الصغيرة ممكن تغير يوم كامل.",
+"خلي الأمل دايمًا صاحبك.",
+"أتمنى أشوفك دايمًا مبسوطة ومرتاحة."
+]
+
+};
+
+/* قوائم الرسائل المتغيرة */
+const moodQueues={};
+let currentMood=null;
+
+function nextFromQueue(key,list){
+  if(!moodQueues[key] || moodQueues[key].length===0){
+    moodQueues[key]=shuffle(list);
+  }
+  return moodQueues[key].pop();
+}
+
+function showMood(mood){
+  currentMood=mood;
+  document.querySelectorAll('.mood').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.mood===mood);
+  });
+  document.getElementById('moodText').textContent=
+    nextFromQueue(mood,moodMessages[mood]);
+  document.getElementById('moodMessage').classList.add('show');
+}
+
+document.querySelectorAll('.mood').forEach(btn=>{
+  btn.addEventListener('click',()=>showMood(btn.dataset.mood));
+});
+
+function showMoodAgain(){
+  if(currentMood) showMood(currentMood);
+}
+
+/* 50 رسالة تحفيزية */
+const positiveMessages=[
+"إنتِ أقوى من كل لحظة شك عدت عليكي.",
+"كل يوم جديد فرصة تبدأي بشكل أحسن.",
+"مش لازم تكوني كاملة عشان تكوني رائعة.",
+"خطوة صغيرة النهارده ممكن تعمل فرق كبير بكرة.",
+"إنتِ تستاهلي كل الحب والنجاح والراحة.",
+"متستسلميش، يمكن الفرج أقرب مما تتخيلي.",
+"خلي ثقتك في نفسك أكبر من خوفك.",
+"إنتِ قادرة تتعلمي وتكبري وتتغيري.",
+"كل محاولة بتقربك من اللي نفسك فيه.",
+"متقارنيش بدايتك بنهاية حد تاني.",
+"إنتِ عندك حاجات جميلة يمكن لسه مكتشفتيهاش.",
+"خليكي فخورة بنفسك حتى في الأيام الصعبة.",
+"مفيش مشكلة تبدأي من الأول.",
+"النجاح مش سباق، كل واحد ليه توقيته.",
+"متقلليش من أي إنجاز مهما كان صغير.",
+"إنتِ تستاهلي حياة مليانة سلام.",
+"كل مرة بتقومي فيها بعد التعب دي قوة.",
+"خلي أملك موجود حتى لو الطريق طويل.",
+"متخليش رأي حد يحدد قيمتك.",
+"إنتِ كفاية زي ما إنتِ.",
+"كل يوم فرصة تتعلمي حاجة جديدة.",
+"خليكي صبورة، الحاجات الجميلة بتحتاج وقت.",
+"إنتِ تستاهلي تختاري نفسك من غير ذنب.",
+"متخافيش من التغيير، ممكن يكون بداية حلوة.",
+"قلبك يستاهل الهدوء وعقلك يستاهل الراحة.",
+"اعملي اللي تقدري عليه وسيبي الباقي على ربنا.",
+"مش كل تأخير معناه إنك بعيدة عن حلمك.",
+"إنتِ قادرة تخلقي لنفسك بداية جديدة.",
+"افتكري كل مرة قدرتي فيها تتجاوزي الصعب.",
+"متستنيش الظروف المثالية عشان تبدئي.",
+"إنتِ تستاهلي تسمعي كلام حلو من نفسك.",
+"خلي أهدافك واضحة وخطواتك بسيطة.",
+"الراحة مش عكس النجاح.",
+"كل تجربة بتضيفلك خبرة.",
+"إنتِ مش مطالبة تثبتي حاجة لأي حد.",
+"خليكي لطيفة مع نفسك وإنتِ بتتعلمي.",
+"مفيش حاجة اسمها فات الأوان على البداية.",
+"إنتِ أقرب لأحلامك بخطوة كل يوم.",
+"متخليش يوم صعب يحكم على حياتك كلها.",
+"خليكي مؤمنة إن بكرة ممكن يكون أحسن.",
+"اللي بتعمليه لنفسك النهارده هتشكرِيه بكرة.",
+"إنتِ تستاهلي كل فرصة حلوة.",
+"خليكي قوية بس متنسيش تكوني حنينة.",
+"كل حاجة بتبدأ بفكرة وقرار.",
+"إنتِ قادرة تواجهي يومك بطريقتك.",
+"خدي وقتك، المهم متوقفيش عن الاهتمام بنفسك.",
+"متخليش الخوف ياخد منك فرصة حلوة.",
+"إنتِ جميلة بإنجازاتك وبمحاولاتك كمان.",
+"ربنا شايلك الخير حتى لو مش شايفاه دلوقتي.",
+"ابتسمي لنفسك، إنتِ عملتي مجهود كبير."
+];
+
+let positiveQueue=[];
+
+function newMotivation(){
+  if(positiveQueue.length===0){
+    positiveQueue=shuffle(positiveMessages);
+  }
+  document.getElementById('motivationText').textContent=
+    positiveQueue.pop();
+}
+
+/* رسائل الحب */
+const loveMessages=[
+"وجودك في حياتي من أجمل الحاجات اللي حصلتلي، وابتسامتك عندي بالدنيا كلها.",
+"عايزك دايمًا تفتكري إنك غالية، وإن فيه قلب بيتمنى يشوفك مرتاحة ومبسوطة.",
+"حتى في الأيام اللي مش بتحبي فيها نفسك، أنا شايف فيكي حاجات جميلة كتير.",
+"مش لازم تكوني بخير طول الوقت، أنا عايزك تكوني على طبيعتك.",
+"ضحكتك بتفرق معايا، وراحتك عندي أهم من أي حاجة.",
+"لو اليوم كان صعب، افتكري إن فيه حد بيتمنى يخفف عنك ولو بكلمة.",
+"إنتِ مش مجرد شخص في حياتي، إنتِ جزء جميل من أيامي.",
+"أنا بحب تفاصيلك الصغيرة، وطريقتك، وضحكتك، وكل حاجة بتميزك.",
+"نفسي أكون دايمًا سبب في ابتسامة تطلع من قلبك.",
+"إنتِ تستاهلي حب يطمنك مش حب يخوفك.",
+"كل يوم بكتشف سبب جديد يخليني ممتن لوجودك.",
+"أنا فخور بيكي وبكل خطوة بتاخديها.",
+"خليكي دايمًا فاكرة إنك غالية ومشاعرك مهمة.",
+"لو احتجتي تحكي، أنا عايز أسمعك من غير ما أحكم عليكي.",
+"أتمنى أقدر أخلي أيامك أهدى وأجمل.",
+"إنتِ عندي مش محتاجة تعملي أي حاجة عشان تكوني مميزة.",
+"ربنا يديم ضحكتك ويبعد عن قلبك كل تعب.",
+"أنا بحبك في أيامك الحلوة وأيامك الصعبة كمان."
+];
+
+let loveQueue=[];
+
+function newLove(){
+  if(loveQueue.length===0){
+    loveQueue=shuffle(loveMessages);
+  }
+  document.getElementById('loveText').textContent=loveQueue.pop();
+}
+
+/* تمرين التنفس */
+let breathing=false;
+let breathTimeout=null;
+let breathPhase=0;
+
+function toggleBreathing(){
+  if(breathing){
+    stopBreathing();
+  }else{
+    startBreathing();
+  }
+}
+
+function startBreathing(){
+  breathing=true;
+  breathPhase=0;
+  document.getElementById('breathButton').textContent='إيقاف التمرين';
+  breathStep();
+}
+
+function breathStep(){
+  if(!breathing)return;
+
+  const circle=document.getElementById('breathCircle');
+  const word=document.getElementById('breathWord');
+  const text=document.getElementById('breathText');
+
+  if(breathPhase===0){
+    word.textContent='خدي شهيق';
+    text.textContent='خدي نفس بهدوء لمدة 4 ثواني';
+    circle.classList.add('active');
+    breathPhase=1;
+    breathTimeout=setTimeout(breathStep,4000);
+  }else{
+    word.textContent='طلعي النفس';
+    text.textContent='طلعي النفس براحة لمدة 6 ثواني';
+    circle.classList.remove('active');
+    breathPhase=0;
+    breathTimeout=setTimeout(breathStep,6000);
+  }
+}
+
+function stopBreathing(){
+  breathing=false;
+  clearTimeout(breathTimeout);
+  document.getElementById('breathCircle').classList.remove('active');
+  document.getElementById('breathWord').textContent='تنفسي';
+  document.getElementById('breathText').textContent='خدي وقتك، وارجعي للتمرين وقت ما تحبي';
+  document.getElementById('breathButton').textContent='ابدئي التمرين';
+}
+
+/* دفتر الفضفضة */
+function getEntries(){
+  try{
+    return JSON.parse(localStorage.getItem('safeSpaceDiary')||'[]');
+  }catch(e){
+    return [];
+  }
+}
+
+function saveDiary(){
+  const input=document.getElementById('diaryInput');
+  const value=input.value.trim();
+
+  if(!value){
+    alert('اكتبي أي حاجة الأول يا حبيبتي 🤍');
+    return;
+  }
+
+  const entries=getEntries();
+  entries.unshift({
+    text:value,
+    date:new Date().toLocaleString('ar-EG')
+  });
+
+  localStorage.setItem('safeSpaceDiary',JSON.stringify(entries));
+  input.value='';
+  renderDiary();
+  alert('كلامك اتحفظ عندك 🤍');
+}
+
+function renderDiary(){
+  const entries=getEntries();
+  const box=document.getElementById('diaryEntries');
+  box.innerHTML='';
+
+  entries.forEach(entry=>{
+    const item=document.createElement('div');
+    item.className='entry';
+
+    const date=document.createElement('small');
+    date.textContent=entry.date;
+
+    const content=document.createElement('div');
+    content.textContent=entry.text;
+
+    item.appendChild(date);
+    item.appendChild(content);
+    box.appendChild(item);
+  });
+}
+
+function clearDiaryInput(){
+  document.getElementById('diaryInput').value='';
+}
+
+/* مؤقت الراحة */
+let remaining=300;
+let timerInterval=null;
+
+function updateTimer(){
+  const min=Math.floor(remaining/60);
+  const sec=remaining%60;
+  document.getElementById('timerDisplay').textContent=
+    String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+
+function startTimer(){
+  if(timerInterval!==null)return;
+
+  if(remaining<=0)remaining=300;
+
+  document.getElementById('timerStatus').textContent='استمتعي بالراحة يا جميلة 🤍';
+
+  timerInterval=setInterval(()=>{
+    remaining--;
+    updateTimer();
+
+    if(remaining<=0){
+      clearInterval(timerInterval);
+      timerInterval=null;
+      document.getElementById('timerStatus').textContent='خلصت الخمس دقايق، أتمنى تكوني ارتحتي 🌸';
+    }
+  },1000);
+}
+
+function pauseTimer(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  document.getElementById('timerStatus').textContent='المؤقت اتوقف مؤقتًا، خدي وقتك.';
+}
+
+function resetTimer(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  remaining=300;
+  updateTimer();
+  document.getElementById('timerStatus').textContent='خدي وقتك، مفيش أي استعجال 🤍';
+}
+
+/* رسالة الطوارئ العاطفية */
+function showSOS(){
+  document.getElementById('sosMessage').classList.toggle('show');
+}
+
+/* تشغيل البيانات عند فتح الموقع */
+renderDiary();
+updateTimer();
+</script>
+
+</body>
+</html>
